@@ -100,7 +100,7 @@ for (const [chainId, rpcUrl] of Object.entries(RPC_URLS)) {
   clients[id] = createPublicClient({
     chain: CHAINS[id] || mainnet,
     batch: { multicall: true },
-    transport: http(rpcUrl, { batch: true }),
+    transport: http(rpcUrl, { batch: true, timeout: 30_000 }),
   });
 }
 
@@ -196,7 +196,7 @@ export const readCurvePoolCoinEffect = createEffect(
         args: [input.index],
       });
       return (result as string).toLowerCase();
-    } catch {
+    } catch (error) {
       return '0x0000000000000000000000000000000000000000';
     }
   },
@@ -227,7 +227,7 @@ export const readDSChiefSlateEffect = createEffect(
         args: [input.slateId as `0x${string}`, input.index],
       });
       return (result as string).toLowerCase();
-    } catch {
+    } catch (error) {
       // Index out of bounds = end of slate
       return '';
     }
@@ -251,7 +251,7 @@ export const readSpellDescriptionEffect = createEffect(
         functionName: 'description',
       });
       return result as string;
-    } catch {
+    } catch (error) {
       return '';
     }
   },
@@ -274,7 +274,7 @@ export const readSpellExpirationEffect = createEffect(
         functionName: 'expiration',
       });
       return result as bigint;
-    } catch {
+    } catch (error) {
       return undefined;
     }
   },

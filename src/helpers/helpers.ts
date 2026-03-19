@@ -79,14 +79,18 @@ export async function createSlateV2(
   const chainId = event.chainId;
 
   // Read slate contents by iterating until empty string is returned (index out of bounds)
-  for (let i = 0n; ; i++) {
+  // Safety limit: slates never have more than ~25 addresses in practice
+  const MAX_SLATE_SIZE = 50n;
+  for (let i = 0n; i < MAX_SLATE_SIZE; i++) {
     const spellAddress = await context.effect(readDSChiefSlateEffect, {
       chainId,
       chiefAddress,
       slateId: slateID,
       index: i,
     });
-    if (!spellAddress) break;
+    if (!spellAddress) {
+      break;
+    }
 
     if (spellAddress !== ZERO_ADDRESS) {
       const spellId = `${chainId}-${spellAddress}`;
