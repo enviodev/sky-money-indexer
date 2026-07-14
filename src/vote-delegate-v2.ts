@@ -1,7 +1,9 @@
-import { VoteDelegateV2 } from 'generated';
+import { indexer, VoteDelegateV2 } from "envio";
 import { shouldIgnoreDelegator } from './helpers/constants';
 
-VoteDelegateV2.Lock.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "VoteDelegateV2", event: "Lock" },
+  async ({ event, context }) => {
   const sender = event.params.usr;
   const delegateAddress = event.srcAddress;
   const amount = event.params.wad;
@@ -67,9 +69,12 @@ VoteDelegateV2.Lock.handler(async ({ event, context }) => {
     ...updatedDelegate,
     totalDelegated: updatedDelegate.totalDelegated + amount,
   });
-});
+}
+);
 
-VoteDelegateV2.Free.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "VoteDelegateV2", event: "Free" },
+  async ({ event, context }) => {
   const sender = event.params.usr;
   const delegateAddress = event.srcAddress;
   const amount = event.params.wad;
@@ -136,9 +141,13 @@ VoteDelegateV2.Free.handler(async ({ event, context }) => {
     ...updatedDelegate,
     totalDelegated: updatedDelegate.totalDelegated - amount,
   });
-});
+}
+);
 
 // ReserveHatch handler - placeholder, no logic needed
-VoteDelegateV2.ReserveHatch.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "VoteDelegateV2", event: "ReserveHatch" },
+  async ({ event, context }) => {
   // No-op: placeholder for the ReserveHatch event
-});
+}
+);

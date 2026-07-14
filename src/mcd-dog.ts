@@ -1,6 +1,8 @@
-import { McdDog } from 'generated';
+import { indexer, McdDog } from "envio";
 
-McdDog.Bark.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "McdDog", event: "Bark" },
+  async ({ event, context }) => {
   const barkId = `${event.chainId}-${event.params.ilk}-${event.params.id}`;
 
   // Attempt to load existing SealUrn
@@ -26,4 +28,5 @@ McdDog.Bark.handler(async ({ event, context }) => {
     sealUrn_id: sealUrn ? sealUrn.id : undefined,
     stakingUrn_id: stakingUrn ? stakingUrn.id : undefined,
   });
-});
+}
+);

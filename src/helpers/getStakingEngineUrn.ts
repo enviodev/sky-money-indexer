@@ -1,4 +1,4 @@
-import type { handlerContext, StakingUrn } from 'generated';
+import type { handlerContext, StakingUrn } from "envio";
 import { ZERO_ADDRESS } from './constants';
 
 export async function getStakingEngineUrn(

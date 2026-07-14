@@ -1,6 +1,8 @@
-import { LockstakeMkr } from 'generated';
+import { indexer, LockstakeMkr } from "envio";
 
-LockstakeMkr.LockstakeMkrRely.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeMkr", event: "LockstakeMkrRely" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.LockstakeMkrRely.set({
@@ -11,9 +13,12 @@ LockstakeMkr.LockstakeMkrRely.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeMkr.LockstakeMkrDeny.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeMkr", event: "LockstakeMkrDeny" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.LockstakeMkrDeny.set({
@@ -24,9 +29,12 @@ LockstakeMkr.LockstakeMkrDeny.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeMkr.Approval.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeMkr", event: "Approval" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.LockstakeMkrApproval.set({
@@ -39,9 +47,12 @@ LockstakeMkr.Approval.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeMkr.Transfer.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeMkr", event: "Transfer" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.LockstakeMkrTransfer.set({
@@ -54,4 +65,5 @@ LockstakeMkr.Transfer.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);

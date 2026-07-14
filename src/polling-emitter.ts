@@ -1,10 +1,5 @@
-import { PollingEmitter, PollingEmitterV2 } from 'generated';
-import type {
-  handlerContext,
-  PollingEmitter_PollCreated_event,
-  PollingEmitter_PollWithdrawn_event,
-  PollingEmitter_Voted_event,
-} from 'generated';
+import { indexer, PollingEmitter, PollingEmitterV2 } from "envio";
+import type { handlerContext, PollingEmitter_PollCreated_event, PollingEmitter_PollWithdrawn_event, PollingEmitter_Voted_event } from "envio";
 import { getVoter } from './helpers/helpers';
 
 // Helper: create a default Poll entity with all required fields
@@ -129,27 +124,45 @@ async function handlePollVote(
 }
 
 // --- PollingEmitter ---
-PollingEmitter.PollCreated.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "PollingEmitter", event: "PollCreated" },
+  async ({ event, context }) => {
   await handlePollCreated(event, context);
-});
+}
+);
 
-PollingEmitter.PollWithdrawn.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "PollingEmitter", event: "PollWithdrawn" },
+  async ({ event, context }) => {
   await handlePollWithdrawn(event, context);
-});
+}
+);
 
-PollingEmitter.Voted.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "PollingEmitter", event: "Voted" },
+  async ({ event, context }) => {
   await handlePollVote(event, context);
-});
+}
+);
 
 // --- PollingEmitterV2 ---
-PollingEmitterV2.PollCreated.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "PollingEmitterV2", event: "PollCreated" },
+  async ({ event, context }) => {
   await handlePollCreated(event, context);
-});
+}
+);
 
-PollingEmitterV2.PollWithdrawn.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "PollingEmitterV2", event: "PollWithdrawn" },
+  async ({ event, context }) => {
   await handlePollWithdrawn(event, context);
-});
+}
+);
 
-PollingEmitterV2.Voted.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "PollingEmitterV2", event: "Voted" },
+  async ({ event, context }) => {
   await handlePollVote(event, context);
-});
+}
+);

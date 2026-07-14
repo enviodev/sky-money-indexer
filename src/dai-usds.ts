@@ -1,6 +1,8 @@
-import { DaiUsds } from 'generated';
+import { indexer, DaiUsds } from "envio";
 
-DaiUsds.DaiToUsds.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "DaiUsds", event: "DaiToUsds" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.DaiToUsdsUpgrade.set({
@@ -21,9 +23,12 @@ DaiUsds.DaiToUsds.handler(async ({ event, context }) => {
     total = { id: totalId, chainId: event.chainId, total: 0n };
   }
   context.Total.set({ ...total, total: total.total + event.params.wad });
-});
+}
+);
 
-DaiUsds.UsdsToDai.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "DaiUsds", event: "UsdsToDai" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.UsdsToDaiRevert.set({
@@ -44,4 +49,5 @@ DaiUsds.UsdsToDai.handler(async ({ event, context }) => {
     total = { id: totalId, chainId: event.chainId, total: 0n };
   }
   context.Total.set({ ...total, total: total.total - event.params.wad });
-});
+}
+);

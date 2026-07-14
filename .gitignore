@@ -4,3 +4,4 @@ generated/
 .env
 data/ipfs
 data/postgres
+.envio/

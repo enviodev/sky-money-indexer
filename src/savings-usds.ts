@@ -1,6 +1,8 @@
-import { SavingsUsds } from 'generated';
+import { indexer, SavingsUsds } from "envio";
 
-SavingsUsds.Deposit.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "SavingsUsds", event: "Deposit" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.SavingsSupply.set({
@@ -22,9 +24,12 @@ SavingsUsds.Deposit.handler(async ({ event, context }) => {
   if (!supplier) {
     context.SavingsSupplier.set({ id: supplierId, chainId: event.chainId });
   }
-});
+}
+);
 
-SavingsUsds.Withdraw.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "SavingsUsds", event: "Withdraw" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.SavingsWithdraw.set({
@@ -39,9 +44,12 @@ SavingsUsds.Withdraw.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-SavingsUsds.Referral.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "SavingsUsds", event: "Referral" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   const ref = Number(event.params.referral) || 0;
@@ -57,4 +65,5 @@ SavingsUsds.Referral.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);

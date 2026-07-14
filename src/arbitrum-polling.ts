@@ -1,5 +1,5 @@
-import { PollingEmitterArbitrum } from 'generated';
-import type { handlerContext, ArbitrumVoter } from 'generated';
+import { indexer, PollingEmitterArbitrum } from "envio";
+import type { handlerContext, ArbitrumVoter } from "envio";
 
 // Helper: get or create an ArbitrumVoter entity
 async function getArbitrumVoter(
@@ -22,7 +22,9 @@ async function getArbitrumVoter(
 }
 
 // Handler logic: Voted
-PollingEmitterArbitrum.Voted.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "PollingEmitterArbitrum", event: "Voted" },
+  async ({ event, context }) => {
   const sender = event.params.voter;
   const pollId = `${event.chainId}-${event.params.pollId.toString()}`;
   const optionId = event.params.optionId;
@@ -74,10 +76,13 @@ PollingEmitterArbitrum.Voted.handler(async ({ event, context }) => {
   });
 
   context.ArbitrumVoter.set(updatedVoter);
-});
+}
+);
 
 // Handler logic: PollCreated
-PollingEmitterArbitrum.PollCreated.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "PollingEmitterArbitrum", event: "PollCreated" },
+  async ({ event, context }) => {
   const creator = event.params.creator;
   const blockCreated = event.params.blockCreated;
   const pollId = `${event.chainId}-${event.params.pollId.toString()}`;
@@ -115,4 +120,5 @@ PollingEmitterArbitrum.PollCreated.handler(async ({ event, context }) => {
     multiHash: multiHash,
     url: url,
   });
-});
+}
+);

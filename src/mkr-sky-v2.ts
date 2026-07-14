@@ -1,6 +1,8 @@
-import { MkrSkyV2 } from 'generated';
+import { indexer, MkrSkyV2 } from "envio";
 
-MkrSkyV2.MkrToSky.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "MkrSkyV2", event: "MkrToSky" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.MkrToSkyUpgradeV2.set({
@@ -48,4 +50,5 @@ MkrSkyV2.MkrToSky.handler(async ({ event, context }) => {
     ...totalSkyUpgradeFees,
     total: totalSkyUpgradeFees.total + event.params.skyFee,
   });
-});
+}
+);

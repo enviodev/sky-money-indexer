@@ -1,4 +1,4 @@
-import type { handlerContext, Reward } from 'generated';
+import type { handlerContext, Reward } from "envio";
 
 export async function getReward(
   rewardAddress: string,

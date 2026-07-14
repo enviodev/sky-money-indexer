@@ -1,4 +1,4 @@
-import type { handlerContext, SealUrn } from 'generated';
+import type { handlerContext, SealUrn } from "envio";
 import { ZERO_ADDRESS } from './constants';
 
 export async function getSealUrn(

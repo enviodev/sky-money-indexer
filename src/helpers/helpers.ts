@@ -1,12 +1,5 @@
-import { BigDecimal } from 'generated';
-import type {
-  handlerContext,
-  Voter,
-  SlateV2,
-  DSChiefV2_Lock_event,
-  DSChiefV2_Free_event,
-  DSChiefV2_Vote_event,
-} from 'generated';
+import { BigDecimal } from "envio";
+import type { handlerContext, Voter, SlateV2, DSChiefV2_Lock_event, DSChiefV2_Free_event, DSChiefV2_Vote_event } from "envio";
 import {
   readDSChiefSlateEffect,
   readSpellDescriptionEffect,

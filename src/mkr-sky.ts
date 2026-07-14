@@ -1,6 +1,8 @@
-import { MkrSky } from 'generated';
+import { indexer, MkrSky } from "envio";
 
-MkrSky.MkrToSky.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "MkrSky", event: "MkrToSky" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.MkrToSkyUpgrade.set({
@@ -36,9 +38,12 @@ MkrSky.MkrToSky.handler(async ({ event, context }) => {
     ...totalSkyUpgraded,
     total: totalSkyUpgraded.total + event.params.skyAmt,
   });
-});
+}
+);
 
-MkrSky.SkyToMkr.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "MkrSky", event: "SkyToMkr" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.SkyToMkrRevert.set({
@@ -74,4 +79,5 @@ MkrSky.SkyToMkr.handler(async ({ event, context }) => {
     ...totalSkyUpgraded,
     total: totalSkyUpgraded.total - event.params.skyAmt,
   });
-});
+}
+);

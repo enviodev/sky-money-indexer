@@ -1,6 +1,8 @@
-import { LockstakeClipper } from 'generated';
+import { indexer, LockstakeClipper } from "envio";
 
-LockstakeClipper.Rely.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeClipper", event: "Rely" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.Rely.set({
@@ -11,9 +13,12 @@ LockstakeClipper.Rely.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeClipper.Deny.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeClipper", event: "Deny" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.Deny.set({
@@ -24,9 +29,12 @@ LockstakeClipper.Deny.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeClipper.FileUint.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeClipper", event: "FileUint" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.FileUint.set({
@@ -38,9 +46,12 @@ LockstakeClipper.FileUint.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeClipper.FileAddress.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeClipper", event: "FileAddress" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.FileAddress.set({
@@ -52,9 +63,12 @@ LockstakeClipper.FileAddress.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeClipper.Kick.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeClipper", event: "Kick" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.Kick.set({
@@ -70,9 +84,12 @@ LockstakeClipper.Kick.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeClipper.Take.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeClipper", event: "Take" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.Take.set({
@@ -88,9 +105,12 @@ LockstakeClipper.Take.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeClipper.Redo.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeClipper", event: "Redo" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.Redo.set({
@@ -106,9 +126,12 @@ LockstakeClipper.Redo.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
 
-LockstakeClipper.Yank.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "LockstakeClipper", event: "Yank" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.Yank.set({
@@ -118,4 +141,5 @@ LockstakeClipper.Yank.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);

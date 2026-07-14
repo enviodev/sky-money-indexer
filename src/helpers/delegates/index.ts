@@ -1,8 +1,4 @@
-import type {
-  delegate as Delegate,
-  delegation as Delegation,
-  handlerContext,
-} from 'generated';
+import type { delegate as Delegate, delegation as Delegation, handlerContext } from "envio";
 import { shouldIgnoreDelegator } from '../constants';
 
 export async function delegationLockHandler(

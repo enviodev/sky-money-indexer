@@ -1,6 +1,8 @@
-import { Psm3 } from 'generated';
+import { indexer, Psm3 } from "envio";
 
-Psm3.Swap.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Psm3", event: "Swap" },
+  async ({ event, context }) => {
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
 
   context.Swap.set({
@@ -17,4 +19,5 @@ Psm3.Swap.handler(async ({ event, context }) => {
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
   });
-});
+}
+);
