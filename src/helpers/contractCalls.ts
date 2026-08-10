@@ -116,6 +116,7 @@ function getClient(chainId: number): PublicClient {
 
 export const readOwnerUrnsEffect = createEffect(
   {
+    rateLimit: false,
     name: 'readOwnerUrns',
     input: {
       chainId: S.int32,
@@ -152,6 +153,7 @@ export const readOwnerUrnsEffect = createEffect(
 
 export const readMkrSkyRateEffect = createEffect(
   {
+    rateLimit: false,
     name: 'readMkrSkyRate',
     input: { chainId: S.int32, mkrSkyAddress: S.string },
     output: S.bigint,
@@ -180,6 +182,7 @@ export const readMkrSkyRateEffect = createEffect(
 
 export const readCurvePoolCoinEffect = createEffect(
   {
+    rateLimit: false,
     name: 'readCurvePoolCoin',
     input: { chainId: S.int32, poolAddress: S.string, index: S.bigint },
     output: S.string,
@@ -206,6 +209,7 @@ export const readCurvePoolCoinEffect = createEffect(
 // loop termination signal used by createSlate/createSlateV2
 export const readDSChiefSlateEffect = createEffect(
   {
+    rateLimit: false,
     name: 'readDSChiefSlate',
     input: {
       chainId: S.int32,
@@ -236,6 +240,7 @@ export const readDSChiefSlateEffect = createEffect(
 
 export const readSpellDescriptionEffect = createEffect(
   {
+    rateLimit: false,
     name: 'readSpellDescription',
     input: { chainId: S.int32, spellAddress: S.string },
     output: S.string,
@@ -259,6 +264,7 @@ export const readSpellDescriptionEffect = createEffect(
 
 export const readSpellExpirationEffect = createEffect(
   {
+    rateLimit: false,
     name: 'readSpellExpiration',
     input: { chainId: S.int32, spellAddress: S.string },
     output: S.nullable(S.bigint),
