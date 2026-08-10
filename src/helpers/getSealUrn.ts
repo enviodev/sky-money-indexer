@@ -3,7 +3,6 @@ import { ZERO_ADDRESS } from './constants';
 
 export async function getSealUrn(
   urnAddress: string,
-  chainId: number,
   context: handlerContext,
 ): Promise<SealUrn> {
   const id = `${chainId}-${urnAddress}`;

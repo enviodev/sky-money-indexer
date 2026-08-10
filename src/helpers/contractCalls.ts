@@ -119,7 +119,6 @@ export const readOwnerUrnsEffect = createEffect(
     rateLimit: false,
     name: 'readOwnerUrns',
     input: {
-      chainId: S.int32,
       engineAddress: S.string,
       owner: S.string,
       index: S.bigint,
@@ -143,7 +142,6 @@ export const readOwnerUrnsEffect = createEffect(
         engineAddress: input.engineAddress,
         owner: input.owner,
         index: input.index.toString(),
-        chainId: input.chainId.toString(),
         err: error,
       });
       throw error;
@@ -155,7 +153,7 @@ export const readMkrSkyRateEffect = createEffect(
   {
     rateLimit: false,
     name: 'readMkrSkyRate',
-    input: { chainId: S.int32, mkrSkyAddress: S.string },
+    input: { mkrSkyAddress: S.string },
     output: S.bigint,
     rateLimit: { calls: 5, per: 'second' as const },
     cache: true,
@@ -172,7 +170,6 @@ export const readMkrSkyRateEffect = createEffect(
     } catch (error) {
       context.log.error('Failed to read MkrSky rate', {
         mkrSkyAddress: input.mkrSkyAddress,
-        chainId: input.chainId.toString(),
         err: error,
       });
       throw error;
@@ -184,7 +181,7 @@ export const readCurvePoolCoinEffect = createEffect(
   {
     rateLimit: false,
     name: 'readCurvePoolCoin',
-    input: { chainId: S.int32, poolAddress: S.string, index: S.bigint },
+    input: { poolAddress: S.string, index: S.bigint },
     output: S.string,
     rateLimit: { calls: 5, per: 'second' as const },
     cache: true,
@@ -212,7 +209,6 @@ export const readDSChiefSlateEffect = createEffect(
     rateLimit: false,
     name: 'readDSChiefSlate',
     input: {
-      chainId: S.int32,
       chiefAddress: S.string,
       slateId: S.string,
       index: S.bigint,
@@ -242,7 +238,7 @@ export const readSpellDescriptionEffect = createEffect(
   {
     rateLimit: false,
     name: 'readSpellDescription',
-    input: { chainId: S.int32, spellAddress: S.string },
+    input: { spellAddress: S.string },
     output: S.string,
     rateLimit: { calls: 5, per: 'second' as const },
     cache: true,
@@ -266,7 +262,7 @@ export const readSpellExpirationEffect = createEffect(
   {
     rateLimit: false,
     name: 'readSpellExpiration',
-    input: { chainId: S.int32, spellAddress: S.string },
+    input: { spellAddress: S.string },
     output: S.nullable(S.bigint),
     rateLimit: { calls: 5, per: 'second' as const },
     cache: true,

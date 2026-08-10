@@ -7,7 +7,6 @@ indexer.onEvent(
 
   context.SavingsSupply.set({
     id,
-    chainId: event.chainId,
     sender: event.params.sender,
     owner: event.params.owner,
     assets: event.params.assets,
@@ -22,7 +21,7 @@ indexer.onEvent(
   const supplierId = `${event.chainId}-${owner}`;
   let supplier = await context.SavingsSupplier.get(supplierId);
   if (!supplier) {
-    context.SavingsSupplier.set({ id: supplierId, chainId: event.chainId });
+    context.SavingsSupplier.set({ id: supplierId});
   }
 }
 );
@@ -34,7 +33,6 @@ indexer.onEvent(
 
   context.SavingsWithdraw.set({
     id,
-    chainId: event.chainId,
     sender: event.params.sender,
     receiver: event.params.receiver,
     owner: event.params.owner,
@@ -56,7 +54,6 @@ indexer.onEvent(
 
   context.SavingsReferral.set({
     id,
-    chainId: event.chainId,
     referral: ref,
     owner: event.params.owner,
     assets: event.params.assets,

@@ -2,7 +2,6 @@ import type { handlerContext, Reward } from "envio";
 
 export async function getReward(
   rewardAddress: string,
-  chainId: number,
   context: handlerContext,
 ): Promise<Reward> {
   const id = `${chainId}-${rewardAddress}`;

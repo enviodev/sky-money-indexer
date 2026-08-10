@@ -7,7 +7,6 @@ indexer.onEvent(
 
   context.LockstakeMkrRely.set({
     id,
-    chainId: event.chainId,
     usr: event.params.usr,
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
@@ -23,7 +22,6 @@ indexer.onEvent(
 
   context.LockstakeMkrDeny.set({
     id,
-    chainId: event.chainId,
     usr: event.params.usr,
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
@@ -39,7 +37,6 @@ indexer.onEvent(
 
   context.LockstakeMkrApproval.set({
     id,
-    chainId: event.chainId,
     owner: event.params.owner,
     spender: event.params.spender,
     value: event.params.value,
@@ -57,7 +54,6 @@ indexer.onEvent(
 
   context.LockstakeMkrTransfer.set({
     id,
-    chainId: event.chainId,
     from: event.params.from,
     to: event.params.to,
     value: event.params.value,

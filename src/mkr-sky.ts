@@ -7,7 +7,6 @@ indexer.onEvent(
 
   context.MkrToSkyUpgrade.set({
     id,
-    chainId: event.chainId,
     caller: event.params.caller,
     usr: event.params.usr,
     mkrAmt: event.params.mkrAmt,
@@ -21,7 +20,7 @@ indexer.onEvent(
   const mkrTotalId = `${event.chainId}-mkrUpgraded`;
   let totalMkrUpgraded = await context.Total.get(mkrTotalId);
   if (!totalMkrUpgraded) {
-    totalMkrUpgraded = { id: mkrTotalId, chainId: event.chainId, total: 0n };
+    totalMkrUpgraded = { id: mkrTotalId, total: 0n };
   }
   context.Total.set({
     ...totalMkrUpgraded,
@@ -32,7 +31,7 @@ indexer.onEvent(
   const skyTotalId = `${event.chainId}-skyUpgraded`;
   let totalSkyUpgraded = await context.Total.get(skyTotalId);
   if (!totalSkyUpgraded) {
-    totalSkyUpgraded = { id: skyTotalId, chainId: event.chainId, total: 0n };
+    totalSkyUpgraded = { id: skyTotalId, total: 0n };
   }
   context.Total.set({
     ...totalSkyUpgraded,
@@ -48,7 +47,6 @@ indexer.onEvent(
 
   context.SkyToMkrRevert.set({
     id,
-    chainId: event.chainId,
     caller: event.params.caller,
     usr: event.params.usr,
     mkrAmt: event.params.mkrAmt,
@@ -62,7 +60,7 @@ indexer.onEvent(
   const mkrTotalId = `${event.chainId}-mkrUpgraded`;
   let totalMkrUpgraded = await context.Total.get(mkrTotalId);
   if (!totalMkrUpgraded) {
-    totalMkrUpgraded = { id: mkrTotalId, chainId: event.chainId, total: 0n };
+    totalMkrUpgraded = { id: mkrTotalId, total: 0n };
   }
   context.Total.set({
     ...totalMkrUpgraded,
@@ -73,7 +71,7 @@ indexer.onEvent(
   const skyTotalId = `${event.chainId}-skyUpgraded`;
   let totalSkyUpgraded = await context.Total.get(skyTotalId);
   if (!totalSkyUpgraded) {
-    totalSkyUpgraded = { id: skyTotalId, chainId: event.chainId, total: 0n };
+    totalSkyUpgraded = { id: skyTotalId, total: 0n };
   }
   context.Total.set({
     ...totalSkyUpgraded,

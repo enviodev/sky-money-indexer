@@ -4,7 +4,6 @@ import type { handlerContext, ArbitrumVoter } from "envio";
 // Helper: get or create an ArbitrumVoter entity
 async function getArbitrumVoter(
   address: string,
-  chainId: number,
   context: handlerContext,
 ): Promise<ArbitrumVoter> {
   const id = `${chainId}-${address}`;
@@ -12,7 +11,6 @@ async function getArbitrumVoter(
   if (!voter) {
     voter = {
       id,
-      chainId: chainId,
       address: address,
       numberPollVotes: 0,
       lastVotedTimestamp: 0n,
@@ -50,7 +48,6 @@ indexer.onEvent(
   if (!poll) {
     poll = {
       id: pollId,
-      chainId: event.chainId,
       pollId: event.params.pollId,
       blockCreated: undefined,
       blockWithdrawn: undefined,
@@ -66,7 +63,6 @@ indexer.onEvent(
 
   context.ArbitrumPollVote.set({
     id: voteId,
-    chainId: event.chainId,
     voter_id: voter.id,
     poll_id: poll.id,
     choice: optionId,
@@ -96,7 +92,6 @@ indexer.onEvent(
   if (!poll) {
     poll = {
       id: pollId,
-      chainId: event.chainId,
       pollId: event.params.pollId,
       blockCreated: undefined,
       blockWithdrawn: undefined,

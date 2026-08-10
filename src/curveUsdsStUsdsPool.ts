@@ -9,12 +9,10 @@ indexer.onEvent(
   // Kick off both contract calls in parallel at the top of the handler
   const [soldTokenAddress, boughtTokenAddress] = await Promise.all([
     context.effect(readCurvePoolCoinEffect, {
-      chainId: event.chainId,
       poolAddress: event.srcAddress,
       index: event.params.sold_id,
     }),
     context.effect(readCurvePoolCoinEffect, {
-      chainId: event.chainId,
       poolAddress: event.srcAddress,
       index: event.params.bought_id,
     }),
@@ -22,7 +20,6 @@ indexer.onEvent(
 
   context.CurveTokenExchange.set({
     id: entityId,
-    chainId: event.chainId,
     buyer: event.params.buyer,
     soldId: event.params.sold_id,
     amountSold: event.params.tokens_sold,

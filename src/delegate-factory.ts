@@ -25,7 +25,6 @@ indexer.onEvent(
   if (!voter) {
     voter = {
       id: voterId,
-      chainId: event.chainId,
       address: delegateContractAddress,
       isVoteDelegate: false,
       isVoteProxy: false,
@@ -61,7 +60,6 @@ indexer.onEvent(
       txnHash: event.transaction.hash,
       totalDelegated: 0n,
       version: '1',
-      chainId: event.chainId,
     };
     context.Delegate.set(delegateInfo);
   }
@@ -72,7 +70,6 @@ indexer.onEvent(
     context.DelegateAdmin.set({
       id: adminId,
       delegateContract_id: delegateInfo.id,
-      chainId: event.chainId,
     });
   } else {
     context.DelegateAdmin.set({

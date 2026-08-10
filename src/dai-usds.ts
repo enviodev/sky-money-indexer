@@ -7,7 +7,6 @@ indexer.onEvent(
 
   context.DaiToUsdsUpgrade.set({
     id,
-    chainId: event.chainId,
     caller: event.params.caller,
     usr: event.params.usr,
     wad: event.params.wad,
@@ -20,7 +19,7 @@ indexer.onEvent(
   const totalId = `${event.chainId}-daiUpgraded`;
   let total = await context.Total.get(totalId);
   if (!total) {
-    total = { id: totalId, chainId: event.chainId, total: 0n };
+    total = { id: totalId, total: 0n };
   }
   context.Total.set({ ...total, total: total.total + event.params.wad });
 }
@@ -33,7 +32,6 @@ indexer.onEvent(
 
   context.UsdsToDaiRevert.set({
     id,
-    chainId: event.chainId,
     caller: event.params.caller,
     usr: event.params.usr,
     wad: event.params.wad,
@@ -46,7 +44,7 @@ indexer.onEvent(
   const totalId = `${event.chainId}-daiUpgraded`;
   let total = await context.Total.get(totalId);
   if (!total) {
-    total = { id: totalId, chainId: event.chainId, total: 0n };
+    total = { id: totalId, total: 0n };
   }
   context.Total.set({ ...total, total: total.total - event.params.wad });
 }

@@ -25,7 +25,6 @@ indexer.onEvent(
   if (!delegation) {
     delegation = {
       id: delegationId,
-      chainId: event.chainId,
       delegator: sender,
       amount: 0n,
       timestamp: BigInt(event.block.timestamp),
@@ -62,7 +61,6 @@ indexer.onEvent(
     delegate_id: delegate.id,
     isLockstake: false,
     isStakingEngine: false,
-    chainId: event.chainId,
   });
 
   context.Delegate.set({
@@ -96,7 +94,6 @@ indexer.onEvent(
   if (!delegation) {
     delegation = {
       id: delegationId,
-      chainId: event.chainId,
       delegator: sender,
       amount: 0n,
       timestamp: BigInt(event.block.timestamp),
@@ -134,7 +131,6 @@ indexer.onEvent(
     delegate_id: delegate.id,
     isLockstake: false,
     isStakingEngine: false,
-    chainId: event.chainId,
   });
 
   context.Delegate.set({

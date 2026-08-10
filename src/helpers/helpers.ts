@@ -14,7 +14,6 @@ export function toDecimal(value: bigint, decimals: number = 18): BigDecimal {
 
 export async function getVoter(
   address: string,
-  chainId: number,
   context: handlerContext,
 ): Promise<Voter> {
   const id = `${chainId}-${address}`;
@@ -49,7 +48,6 @@ export function createExecutiveVotingPowerChangeV2(
   const id = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
   return {
     id,
-    chainId: event.chainId,
     amount,
     previousBalance,
     newBalance,

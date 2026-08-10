@@ -3,7 +3,6 @@ import type { handlerContext, Reward, RewardsUsdsSky_RewardPaid_event, RewardsUs
 
 // Helper: get or initialize a Reward entity
 async function getReward(
-  chainId: number,
   rewardAddress: string,
   context: handlerContext,
 ): Promise<Reward> {
@@ -12,7 +11,6 @@ async function getReward(
   if (!reward) {
     reward = {
       id: rewardId,
-      chainId: chainId,
       address: rewardAddress,
       totalSupplied: 0n,
       totalRewardsClaimed: 0n,
@@ -25,7 +23,6 @@ async function getReward(
 
 // Helper: get or initialize a RewardSupplier entity
 async function getRewardSupplier(
-  chainId: number,
   rewardId: string,
   userId: string,
   context: handlerContext,
@@ -35,7 +32,6 @@ async function getRewardSupplier(
   if (!supplier) {
     supplier = {
       id: rewardSupplierId,
-      chainId: chainId,
       reward_id: rewardId,
       user: userId,
       amount: 0n,
@@ -54,7 +50,6 @@ async function handleRewardClaimed(
   const entityId = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
   context.RewardClaim.set({
     id: entityId,
-    chainId: event.chainId,
     user: event.params.user,
     amount: event.params.reward,
     reward_id: reward.id,
@@ -79,7 +74,6 @@ async function handleRewardSupplied(
   const entityId = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
   context.RewardSupply.set({
     id: entityId,
-    chainId: event.chainId,
     user: event.params.user,
     amount: event.params.amount,
     reward_id: reward.id,
@@ -110,7 +104,6 @@ async function handleRewardSupplied(
   // Add new TVL event
   context.TvlUpdate.set({
     id: entityId,
-    chainId: event.chainId,
     reward_id: reward.id,
     amount: updatedReward.totalSupplied,
     blockNumber: BigInt(event.block.number),
@@ -129,7 +122,6 @@ async function handleRewardWithdrawn(
   const entityId = `${event.chainId}-${event.transaction.hash}-${event.logIndex}`;
   context.RewardWithdraw.set({
     id: entityId,
-    chainId: event.chainId,
     user: event.params.user,
     amount: event.params.amount,
     reward_id: reward.id,
@@ -160,7 +152,6 @@ async function handleRewardWithdrawn(
   // Add new TVL event
   context.TvlUpdate.set({
     id: entityId,
-    chainId: event.chainId,
     reward_id: reward.id,
     amount: updatedReward.totalSupplied,
     blockNumber: BigInt(event.block.number),
@@ -181,7 +172,6 @@ async function handleRewardReferral(
 
   context.RewardReferral.set({
     id: entityId,
-    chainId: event.chainId,
     referral: ref,
     reward_id: reward.id,
     user: event.params.user,

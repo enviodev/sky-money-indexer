@@ -3,7 +3,6 @@ import { ZERO_ADDRESS } from './constants';
 
 export async function getStakingEngineUrn(
   urnAddress: string,
-  chainId: number,
   context: handlerContext,
 ): Promise<StakingUrn> {
   const id = `${chainId}-${urnAddress}`;

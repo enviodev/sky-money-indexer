@@ -33,7 +33,6 @@ indexer.onEvent(
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
-    chainId: event.chainId,
   });
 }
 );
@@ -42,7 +41,6 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingSelectVoteDelegate" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
-    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -71,7 +69,6 @@ indexer.onEvent(
       blockNumber: BigInt(event.block.number),
       blockTimestamp: BigInt(event.block.timestamp),
       transactionHash: event.transaction.hash,
-      chainId: event.chainId,
     });
 
     context.StakingUrn.set({
@@ -107,7 +104,6 @@ indexer.onEvent(
         blockNumber: BigInt(event.block.number),
         blockTimestamp: BigInt(event.block.timestamp),
         transactionHash: event.transaction.hash,
-        chainId: event.chainId,
       });
 
       context.StakingUrn.set({
@@ -155,7 +151,6 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingSelectFarm" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
-    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -174,7 +169,6 @@ indexer.onEvent(
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
-    chainId: event.chainId,
   });
 
   context.StakingUrn.set({
@@ -189,7 +183,6 @@ indexer.onEvent(
   async ({ event, context }) => {
   const amount = event.params.wad;
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
-    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -207,7 +200,6 @@ indexer.onEvent(
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
-    chainId: event.chainId,
   });
 
   context.StakingUrn.set({
@@ -241,7 +233,6 @@ indexer.onEvent(
   async ({ event, context }) => {
   const amount = event.params.wad;
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
-    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -257,7 +248,6 @@ indexer.onEvent(
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
-    chainId: event.chainId,
   });
 
   context.StakingUrn.set({
@@ -291,7 +281,6 @@ indexer.onEvent(
   async ({ event, context }) => {
   const amount = event.params.wad;
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
-    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -307,7 +296,6 @@ indexer.onEvent(
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
-    chainId: event.chainId,
   });
 
   context.StakingUrn.set({
@@ -340,7 +328,6 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingDraw" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
-    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -356,7 +343,6 @@ indexer.onEvent(
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
-    chainId: event.chainId,
   });
 
   context.StakingUrn.set({
@@ -370,7 +356,6 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingWipe" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
-    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -385,7 +370,6 @@ indexer.onEvent(
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
-    chainId: event.chainId,
   });
 
   context.StakingUrn.set({
@@ -399,7 +383,6 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingGetReward" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
-    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -416,7 +399,6 @@ indexer.onEvent(
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
-    chainId: event.chainId,
   });
 }
 );
@@ -433,7 +415,6 @@ indexer.onEvent(
     blockNumber: BigInt(event.block.number),
     blockTimestamp: BigInt(event.block.timestamp),
     transactionHash: event.transaction.hash,
-    chainId: event.chainId,
   });
 
   context.StakingUrn.set({

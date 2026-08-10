@@ -3,7 +3,7 @@ import type { handlerContext, PollingEmitter_PollCreated_event, PollingEmitter_P
 import { getVoter } from './helpers/helpers';
 
 // Helper: create a default Poll entity with all required fields
-function createDefaultPoll(pollId: string, chainId: number, pollIdNum: bigint) {
+function createDefaultPoll(pollId: string, pollIdNum: bigint) {
   return {
     id: pollId,
     chainId,
@@ -111,7 +111,6 @@ async function handlePollVote(
 
   context.PollVote.set({
     id: voteId,
-    chainId: event.chainId,
     voter_id: voter.id,
     poll_id: poll.id,
     choice: optionId,

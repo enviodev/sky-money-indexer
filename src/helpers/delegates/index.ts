@@ -11,7 +11,6 @@ export async function delegationLockHandler(
   isLockstake: boolean,
   isStakingEngine: boolean,
   logIndex: string,
-  chainId: number,
   context: handlerContext,
 ): Promise<void> {
   const { delegation, updatedDelegate: delegateWithDelegation } =
@@ -75,7 +74,6 @@ export async function delegationFreeHandler(
   isLockstake: boolean,
   isStakingEngine: boolean,
   logIndex: string,
-  chainId: number,
   context: handlerContext,
 ): Promise<void> {
   const { delegation, updatedDelegate: delegateWithDelegation } =
@@ -135,7 +133,6 @@ export async function getDelegation(
   delegate: Delegate,
   address: string,
   blockTimestamp: bigint,
-  chainId: number,
   context: handlerContext,
 ): Promise<{ delegation: Delegation; updatedDelegate: Delegate }> {
   const delegationId = delegate.id + '-' + address;
@@ -156,7 +153,6 @@ export async function getDelegation(
 
 export async function getDelegate(
   delegateAddress: string | null | undefined,
-  chainId: number,
   context: handlerContext,
 ): Promise<Delegate | null> {
   if (!delegateAddress) {
