@@ -116,9 +116,9 @@ function getClient(chainId: number): PublicClient {
 
 export const readOwnerUrnsEffect = createEffect(
   {
-    rateLimit: false,
     name: 'readOwnerUrns',
     input: {
+      chainId: S.int32,
       engineAddress: S.string,
       owner: S.string,
       index: S.bigint,
@@ -142,6 +142,7 @@ export const readOwnerUrnsEffect = createEffect(
         engineAddress: input.engineAddress,
         owner: input.owner,
         index: input.index.toString(),
+        chainId: input.chainId.toString(),
         err: error,
       });
       throw error;
@@ -151,9 +152,8 @@ export const readOwnerUrnsEffect = createEffect(
 
 export const readMkrSkyRateEffect = createEffect(
   {
-    rateLimit: false,
     name: 'readMkrSkyRate',
-    input: { mkrSkyAddress: S.string },
+    input: { chainId: S.int32, mkrSkyAddress: S.string },
     output: S.bigint,
     rateLimit: { calls: 5, per: 'second' as const },
     cache: true,
@@ -170,6 +170,7 @@ export const readMkrSkyRateEffect = createEffect(
     } catch (error) {
       context.log.error('Failed to read MkrSky rate', {
         mkrSkyAddress: input.mkrSkyAddress,
+        chainId: input.chainId.toString(),
         err: error,
       });
       throw error;
@@ -179,9 +180,8 @@ export const readMkrSkyRateEffect = createEffect(
 
 export const readCurvePoolCoinEffect = createEffect(
   {
-    rateLimit: false,
     name: 'readCurvePoolCoin',
-    input: { poolAddress: S.string, index: S.bigint },
+    input: { chainId: S.int32, poolAddress: S.string, index: S.bigint },
     output: S.string,
     rateLimit: { calls: 5, per: 'second' as const },
     cache: true,
@@ -206,9 +206,9 @@ export const readCurvePoolCoinEffect = createEffect(
 // loop termination signal used by createSlate/createSlateV2
 export const readDSChiefSlateEffect = createEffect(
   {
-    rateLimit: false,
     name: 'readDSChiefSlate',
     input: {
+      chainId: S.int32,
       chiefAddress: S.string,
       slateId: S.string,
       index: S.bigint,
@@ -236,9 +236,8 @@ export const readDSChiefSlateEffect = createEffect(
 
 export const readSpellDescriptionEffect = createEffect(
   {
-    rateLimit: false,
     name: 'readSpellDescription',
-    input: { spellAddress: S.string },
+    input: { chainId: S.int32, spellAddress: S.string },
     output: S.string,
     rateLimit: { calls: 5, per: 'second' as const },
     cache: true,
@@ -260,9 +259,8 @@ export const readSpellDescriptionEffect = createEffect(
 
 export const readSpellExpirationEffect = createEffect(
   {
-    rateLimit: false,
     name: 'readSpellExpiration',
-    input: { spellAddress: S.string },
+    input: { chainId: S.int32, spellAddress: S.string },
     output: S.nullable(S.bigint),
     rateLimit: { calls: 5, per: 'second' as const },
     cache: true,
@@ -277,7 +275,7 @@ export const readSpellExpirationEffect = createEffect(
       });
       return result as bigint;
     } catch {
-      return undefined;
+      return null;
     }
   },
 );

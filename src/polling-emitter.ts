@@ -1,12 +1,16 @@
-import { indexer, PollingEmitter, PollingEmitterV2 } from "envio";
-import type { handlerContext, PollingEmitter_PollCreated_event, PollingEmitter_PollWithdrawn_event, PollingEmitter_Voted_event } from "envio";
+import { indexer } from "envio";
+import type { EvmOnEventContext as handlerContext, EvmEvent } from "envio";
 import { getVoter } from './helpers/helpers';
 
+// The helpers below are shared by PollingEmitter and PollingEmitterV2 (same events), so their event types cover both.
+type PollingEmitter_PollCreated_event = EvmEvent<"PollingEmitter" | "PollingEmitterV2", "PollCreated">;
+type PollingEmitter_PollWithdrawn_event = EvmEvent<"PollingEmitter" | "PollingEmitterV2", "PollWithdrawn">;
+type PollingEmitter_Voted_event = EvmEvent<"PollingEmitter" | "PollingEmitterV2", "Voted">;
+
 // Helper: create a default Poll entity with all required fields
-function createDefaultPoll(pollId: string, pollIdNum: bigint) {
+function createDefaultPoll(pollId: string, chainId: number, pollIdNum: bigint) {
   return {
     id: pollId,
-    chainId,
     pollId: pollIdNum,
     blockCreated: undefined,
     blockWithdrawn: undefined,

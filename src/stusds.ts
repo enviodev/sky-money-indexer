@@ -1,4 +1,4 @@
-import { indexer, Stusds } from "envio";
+import { indexer } from "envio";
 
 indexer.onEvent(
   { contract: "Stusds", event: "Deposit" },

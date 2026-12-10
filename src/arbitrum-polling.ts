@@ -1,9 +1,10 @@
-import { indexer, PollingEmitterArbitrum } from "envio";
-import type { handlerContext, ArbitrumVoter } from "envio";
+import { indexer } from "envio";
+import type { EvmOnEventContext as handlerContext, ArbitrumVoter } from "envio";
 
 // Helper: get or create an ArbitrumVoter entity
 async function getArbitrumVoter(
   address: string,
+  chainId: number,
   context: handlerContext,
 ): Promise<ArbitrumVoter> {
   const id = `${chainId}-${address}`;

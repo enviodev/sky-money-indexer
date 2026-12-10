@@ -1,8 +1,9 @@
-import type { handlerContext, SealUrn } from "envio";
+import type { EvmOnEventContext as handlerContext, SealUrn } from "envio";
 import { ZERO_ADDRESS } from './constants';
 
 export async function getSealUrn(
   urnAddress: string,
+  chainId: number,
   context: handlerContext,
 ): Promise<SealUrn> {
   const id = `${chainId}-${urnAddress}`;
@@ -10,7 +11,6 @@ export async function getSealUrn(
   if (!urn) {
     urn = {
       id,
-      chainId,
       address: urnAddress,
       owner: ZERO_ADDRESS,
       index: 0n,

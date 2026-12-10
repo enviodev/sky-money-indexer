@@ -1,8 +1,16 @@
-import { indexer, RewardsUsdsSky, RewardsUsdsSpk, RewardsLsmkrUsds, RewardsLsskyUsds, RewardsLsskySpk, RewardsLsskySky, RewardsUsdsClePoints } from "envio";
-import type { handlerContext, Reward, RewardsUsdsSky_RewardPaid_event, RewardsUsdsSky_Staked_event, RewardsUsdsSky_Withdrawn_event, RewardsUsdsSky_Referral_event } from "envio";
+import { indexer } from "envio";
+import type { EvmOnEventContext as handlerContext, Reward, EvmEvent } from "envio";
+
+// The helpers below are shared by every Rewards* contract (same ABI), so their event types cover all of them.
+type RewardsContract = "RewardsUsdsSky" | "RewardsUsdsSpk" | "RewardsLsmkrUsds" | "RewardsLsskyUsds" | "RewardsLsskySpk" | "RewardsLsskySky" | "RewardsUsdsClePoints";
+type RewardsUsdsSky_RewardPaid_event = EvmEvent<RewardsContract, "RewardPaid">;
+type RewardsUsdsSky_Staked_event = EvmEvent<RewardsContract, "Staked">;
+type RewardsUsdsSky_Withdrawn_event = EvmEvent<RewardsContract, "Withdrawn">;
+type RewardsUsdsSky_Referral_event = EvmEvent<RewardsContract, "Referral">;
 
 // Helper: get or initialize a Reward entity
 async function getReward(
+  chainId: number,
   rewardAddress: string,
   context: handlerContext,
 ): Promise<Reward> {
@@ -23,6 +31,7 @@ async function getReward(
 
 // Helper: get or initialize a RewardSupplier entity
 async function getRewardSupplier(
+  chainId: number,
   rewardId: string,
   userId: string,
   context: handlerContext,

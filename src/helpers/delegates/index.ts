@@ -1,4 +1,4 @@
-import type { delegate as Delegate, delegation as Delegation, handlerContext } from "envio";
+import type { Delegate, Delegation, EvmOnEventContext as handlerContext } from "envio";
 import { shouldIgnoreDelegator } from '../constants';
 
 export async function delegationLockHandler(
@@ -11,6 +11,7 @@ export async function delegationLockHandler(
   isLockstake: boolean,
   isStakingEngine: boolean,
   logIndex: string,
+  chainId: number,
   context: handlerContext,
 ): Promise<void> {
   const { delegation, updatedDelegate: delegateWithDelegation } =
@@ -37,7 +38,6 @@ export async function delegationLockHandler(
     delegation.id + '-' + blockNumber.toString() + '-' + logIndex;
   const delegationHistory = {
     id: delegationHistoryId,
-    chainId,
     delegator: delegation.delegator,
     delegate_id: delegation.delegate_id,
     amount,
@@ -74,6 +74,7 @@ export async function delegationFreeHandler(
   isLockstake: boolean,
   isStakingEngine: boolean,
   logIndex: string,
+  chainId: number,
   context: handlerContext,
 ): Promise<void> {
   const { delegation, updatedDelegate: delegateWithDelegation } =
@@ -101,7 +102,6 @@ export async function delegationFreeHandler(
     delegation.id + '-' + blockNumber.toString() + '-' + logIndex;
   const delegationHistory = {
     id: delegationHistoryId,
-    chainId,
     delegator: delegation.delegator,
     delegate_id: delegation.delegate_id,
     // Amount is negative because it is a free event
@@ -133,6 +133,7 @@ export async function getDelegation(
   delegate: Delegate,
   address: string,
   blockTimestamp: bigint,
+  chainId: number,
   context: handlerContext,
 ): Promise<{ delegation: Delegation; updatedDelegate: Delegate }> {
   const delegationId = delegate.id + '-' + address;
@@ -141,7 +142,6 @@ export async function getDelegation(
   if (!delegation) {
     delegation = {
       id: delegationId,
-      chainId,
       delegator: address,
       delegate_id: delegate.id,
       amount: 0n,
@@ -153,6 +153,7 @@ export async function getDelegation(
 
 export async function getDelegate(
   delegateAddress: string | null | undefined,
+  chainId: number,
   context: handlerContext,
 ): Promise<Delegate | null> {
   if (!delegateAddress) {

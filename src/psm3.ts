@@ -1,4 +1,4 @@
-import { indexer, Psm3 } from "envio";
+import { indexer } from "envio";
 
 indexer.onEvent(
   { contract: "Psm3", event: "Swap" },

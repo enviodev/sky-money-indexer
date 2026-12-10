@@ -1,8 +1,9 @@
-import type { handlerContext, StakingUrn } from "envio";
+import type { EvmOnEventContext as handlerContext, StakingUrn } from "envio";
 import { ZERO_ADDRESS } from './constants';
 
 export async function getStakingEngineUrn(
   urnAddress: string,
+  chainId: number,
   context: handlerContext,
 ): Promise<StakingUrn> {
   const id = `${chainId}-${urnAddress}`;
@@ -10,7 +11,6 @@ export async function getStakingEngineUrn(
   if (!urn) {
     urn = {
       id,
-      chainId,
       address: urnAddress,
       owner: ZERO_ADDRESS,
       index: 0n,

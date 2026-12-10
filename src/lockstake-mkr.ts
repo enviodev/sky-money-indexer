@@ -1,4 +1,4 @@
-import { indexer, LockstakeMkr } from "envio";
+import { indexer } from "envio";
 
 indexer.onEvent(
   { contract: "LockstakeMkr", event: "LockstakeMkrRely" },

@@ -1,4 +1,4 @@
-import { indexer, VoteDelegateV3 } from "envio";
+import { indexer } from "envio";
 import { shouldIgnoreDelegator } from './helpers/constants';
 
 indexer.onEvent(

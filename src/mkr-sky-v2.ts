@@ -1,4 +1,4 @@
-import { indexer, MkrSkyV2 } from "envio";
+import { indexer } from "envio";
 
 indexer.onEvent(
   { contract: "MkrSkyV2", event: "MkrToSky" },

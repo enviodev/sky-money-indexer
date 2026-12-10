@@ -1,4 +1,4 @@
-import { indexer, DelegateFactoryV3, BigDecimal } from "envio";
+import { indexer, BigDecimal } from "envio";
 
 // Register dynamic contract for VoteDelegateV3 when CreateVoteDelegate is emitted
 indexer.contractRegister(

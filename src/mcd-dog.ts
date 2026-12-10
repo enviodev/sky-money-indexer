@@ -1,4 +1,4 @@
-import { indexer, McdDog } from "envio";
+import { indexer } from "envio";
 
 indexer.onEvent(
   { contract: "McdDog", event: "Bark" },

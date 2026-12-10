@@ -1,5 +1,5 @@
-import { indexer, DSChiefV2 } from "envio";
-import type { handlerContext, DSChiefV2_Vote_event } from "envio";
+import { indexer } from "envio";
+import type { EvmOnEventContext as handlerContext, EvmEvent } from "envio";
 import { SpellState } from './helpers/constants';
 import {
   addWeightToSpellsV2,
@@ -9,6 +9,8 @@ import {
   removeWeightFromSpellsV2,
   toDecimal,
 } from './helpers/helpers';
+
+type DSChiefV2_Vote_event = EvmEvent<"DSChiefV2", "Vote">;
 
 indexer.onEvent(
   { contract: "DSChiefV2", event: "Lock" },

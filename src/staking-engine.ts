@@ -1,4 +1,4 @@
-import { indexer, Delegate, StakingEngine } from "envio";
+import { indexer, Delegate } from "envio";
 import { getStakingEngineUrn } from './helpers/getStakingEngineUrn';
 import {
   getDelegate,
@@ -41,6 +41,7 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingSelectVoteDelegate" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -151,6 +152,7 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingSelectFarm" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -183,6 +185,7 @@ indexer.onEvent(
   async ({ event, context }) => {
   const amount = event.params.wad;
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -233,6 +236,7 @@ indexer.onEvent(
   async ({ event, context }) => {
   const amount = event.params.wad;
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -281,6 +285,7 @@ indexer.onEvent(
   async ({ event, context }) => {
   const amount = event.params.wad;
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -328,6 +333,7 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingDraw" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -356,6 +362,7 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingWipe" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -383,6 +390,7 @@ indexer.onEvent(
   { contract: "StakingEngine", event: "StakingGetReward" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,

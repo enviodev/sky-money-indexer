@@ -1,4 +1,4 @@
-import { indexer, LockstakeEngine, Delegate } from "envio";
+import { indexer, Delegate } from "envio";
 import { getSealUrn } from './helpers/getSealUrn';
 import {
   getDelegate,
@@ -50,6 +50,7 @@ indexer.onEvent(
   { contract: "LockstakeEngine", event: "SealSelectVoteDelegate" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -160,6 +161,7 @@ indexer.onEvent(
   { contract: "LockstakeEngine", event: "SealSelectFarm" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -214,6 +216,7 @@ indexer.onEvent(
   async ({ event, context }) => {
   const amount = event.params.wad;
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -268,12 +271,14 @@ indexer.onEvent(
   // Kick off both contract calls in parallel at the top of the handler
   const [urnAddress, rateMkrSky] = await Promise.all([
     context.effect(readOwnerUrnsEffect, {
+      chainId: event.chainId,
       engineAddress: event.srcAddress,
       owner: event.params.owner,
       index: event.params.index,
     }),
     mkrSkyAddress
       ? context.effect(readMkrSkyRateEffect, {
+          chainId: event.chainId,
           mkrSkyAddress,
         })
       : Promise.resolve(24000n),
@@ -327,6 +332,7 @@ indexer.onEvent(
   async ({ event, context }) => {
   const amount = event.params.wad;
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -380,12 +386,14 @@ indexer.onEvent(
   // Kick off both contract calls in parallel at the top of the handler
   const [urnAddress, rateMkrSky] = await Promise.all([
     context.effect(readOwnerUrnsEffect, {
+      chainId: event.chainId,
       engineAddress: event.srcAddress,
       owner: event.params.owner,
       index: event.params.index,
     }),
     mkrSkyAddress
       ? context.effect(readMkrSkyRateEffect, {
+          chainId: event.chainId,
           mkrSkyAddress,
         })
       : Promise.resolve(24000n),
@@ -438,6 +446,7 @@ indexer.onEvent(
   async ({ event, context }) => {
   const amount = event.params.wad;
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -485,6 +494,7 @@ indexer.onEvent(
   { contract: "LockstakeEngine", event: "SealDraw" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -513,6 +523,7 @@ indexer.onEvent(
   { contract: "LockstakeEngine", event: "SealWipe" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,
@@ -540,6 +551,7 @@ indexer.onEvent(
   { contract: "LockstakeEngine", event: "GetReward" },
   async ({ event, context }) => {
   const urnAddress = await context.effect(readOwnerUrnsEffect, {
+    chainId: event.chainId,
     engineAddress: event.srcAddress,
     owner: event.params.owner,
     index: event.params.index,

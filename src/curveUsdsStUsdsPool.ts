@@ -1,4 +1,4 @@
-import { indexer, CurveUsdsStUsdsPool } from "envio";
+import { indexer } from "envio";
 import { readCurvePoolCoinEffect } from './helpers/contractCalls';
 
 indexer.onEvent(
@@ -9,10 +9,12 @@ indexer.onEvent(
   // Kick off both contract calls in parallel at the top of the handler
   const [soldTokenAddress, boughtTokenAddress] = await Promise.all([
     context.effect(readCurvePoolCoinEffect, {
+      chainId: event.chainId,
       poolAddress: event.srcAddress,
       index: event.params.sold_id,
     }),
     context.effect(readCurvePoolCoinEffect, {
+      chainId: event.chainId,
       poolAddress: event.srcAddress,
       index: event.params.bought_id,
     }),

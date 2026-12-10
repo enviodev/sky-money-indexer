@@ -1,7 +1,8 @@
-import type { handlerContext, Reward } from "envio";
+import type { EvmOnEventContext as handlerContext, Reward } from "envio";
 
 export async function getReward(
   rewardAddress: string,
+  chainId: number,
   context: handlerContext,
 ): Promise<Reward> {
   const id = `${chainId}-${rewardAddress}`;
@@ -9,7 +10,6 @@ export async function getReward(
   if (!reward) {
     reward = {
       id,
-      chainId,
       address: rewardAddress,
       totalSupplied: 0n,
       totalRewardsClaimed: 0n,

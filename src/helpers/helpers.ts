@@ -1,11 +1,15 @@
 import { BigDecimal } from "envio";
-import type { handlerContext, Voter, SlateV2, DSChiefV2_Lock_event, DSChiefV2_Free_event, DSChiefV2_Vote_event } from "envio";
+import type { EvmOnEventContext as handlerContext, Voter, SlateV2, EvmEvent } from "envio";
 import {
   readDSChiefSlateEffect,
   readSpellDescriptionEffect,
   readSpellExpirationEffect,
 } from './contractCalls';
 import { SpellState, ZERO_ADDRESS } from './constants';
+
+type DSChiefV2_Lock_event = EvmEvent<"DSChiefV2", "Lock">;
+type DSChiefV2_Free_event = EvmEvent<"DSChiefV2", "Free">;
+type DSChiefV2_Vote_event = EvmEvent<"DSChiefV2", "Vote">;
 
 export function toDecimal(value: bigint, decimals: number = 18): BigDecimal {
   const divisor = new BigDecimal(10).pow(decimals);
@@ -14,6 +18,7 @@ export function toDecimal(value: bigint, decimals: number = 18): BigDecimal {
 
 export async function getVoter(
   address: string,
+  chainId: number,
   context: handlerContext,
 ): Promise<Voter> {
   const id = `${chainId}-${address}`;
@@ -21,7 +26,6 @@ export async function getVoter(
   if (!voter) {
     voter = {
       id,
-      chainId,
       address,
       isVoteDelegate: false,
       isVoteProxy: undefined,
@@ -95,10 +99,9 @@ export async function createSlateV2(
         ]);
         // Only save the spell if expiration() didn't revert
         // (matches original subgraph behavior)
-        if (expiryTime !== undefined) {
+        if (expiryTime != null) {
           spell = {
             id: spellId,
-            chainId,
             address: spellAddress,
             description,
             state: SpellState.ACTIVE,
@@ -128,7 +131,6 @@ export async function createSlateV2(
 
   const slate = {
     id: `${chainId}-${slateID}`,
-    chainId,
     yays,
     txnHash: event.transaction.hash,
     creationBlock: BigInt(event.block.number),
@@ -140,7 +142,7 @@ export async function createSlateV2(
 }
 
 export async function addWeightToSpellsV2(
-  spellIDs: string[],
+  spellIDs: readonly string[],
   weight: bigint,
   context: handlerContext,
 ): Promise<void> {
@@ -156,7 +158,7 @@ export async function addWeightToSpellsV2(
 }
 
 export async function removeWeightFromSpellsV2(
-  spellIDs: string[],
+  spellIDs: readonly string[],
   weight: bigint,
   context: handlerContext,
 ): Promise<void> {
